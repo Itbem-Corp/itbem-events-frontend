@@ -7,6 +7,7 @@ import Beasties from "beasties";
 import { loadEnv } from "vite";
 import publicProduct from "./src/generated/public-product.json" with { type: "json" };
 import AstroPWA from "./scripts/vite-pwa-astro.mjs";
+import { devSsrPrebundledDeps } from "./scripts/vite-dev-ssr-deps.mjs";
 import {
   buildServiceWorkerCachePolicyScript,
   SW_CACHE_POLICY_SCRIPT,
@@ -286,6 +287,8 @@ export default defineConfig({
     },
     plugins: [
       tailwindcss(),
+      // Dev only: avoids the cold-start crash of the workerd dep optimizer (EV-59).
+      devSsrPrebundledDeps(),
       {
         // Emits the service worker's cache-policy helpers (see
         // scripts/sw-cache-policy.mjs) next to sw.js in the client build.
