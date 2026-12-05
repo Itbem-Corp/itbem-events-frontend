@@ -9,6 +9,7 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "smoke:dev-cold": "node scripts/smoke-dev-cold-start.mjs",
     "build": "npm run contract:check && astro build && node scripts/fix-routes.mjs",
     "build:budget": "npm run build && npm run verify:bundle-budget",
     "verify:bundle-budget": "node scripts/verify-bundle-budgets.mjs",

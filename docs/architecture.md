@@ -194,6 +194,20 @@ browser request
 
 **Preview local:** `npm run build && npm start`
 
+**Arranque en frío de `astro dev` (EV-59):** en dev, las rutas SSR corren en
+workerd con el optimizador de dependencias de Vite (`node_modules/.vite/deps_ssr`).
+Si una dependencia se descubre a mitad de una petición, Vite re-optimiza,
+reescribe los chunks compartidos (`base-*.js`) que el runner ya cargó y el
+servidor se cae con «The file does not exist ... in the optimize deps
+directory». `scripts/vite-dev-ssr-deps.mjs` (plugin solo de dev, registrado en
+`astro.config.mjs`) pre-declara las que `@astrojs/cloudflare` no incluye
+(`astro/app/manifest`, `astro/logger/json`). Para comprobarlo:
+`npm run smoke:dev-cold` (borra `node_modules/.vite`, arranca `astro dev` 3
+veces y exige 200 en `/` sin re-optimización; opciones `--root`, `--port`,
+`--node`). Si tras subir astro o el adapter el smoke reporta `reoptimized=true`,
+agrega la dependencia que nombra el log («dependency optimized: …») a esa lista.
+No lo corras sobre un checkout cuyo dev server esté en marcha.
+
 ---
 
 ## External Services
